@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>搞笑SBTI人格测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            background: #f5f7fa;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .q-item {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .q-title {
+            font-size: 16px;
+            color: #222;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+        .opt {
+            display: block;
+            margin: 8px 0;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .opt:hover {
+            background: #f0f7ff;
+        }
+        .opt.active {
+            background: #409eff;
+            color: #fff;
+            border-color: #409eff;
+        }
+        .btn-box {
+            text-align: center;
+            margin: 30px 0;
+        }
+        #submit {
+            padding: 12px 40px;
+            font-size: 16px;
+            background: #67c23a;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        #submit:hover {
+            opacity: 0.9;
+        }
+        .result-box {
+            margin-top: 30px;
+            padding: 25px;
+            background: #fef6e7;
+            border-radius: 10px;
+            display: none;
+        }
+        .result-title {
+            font-size: 22px;
+            color: #e6a23c;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .result-desc {
+            line-height: 1.8;
+            font-size: 15px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>沙雕SBTI人格测试（15题）</h1>
+        <div id="questionList"></div>
+        <div class="btn-box">
+            <button id="submit">查看测试结果</button>
+        </div>
+        <div class="result-box" id="resultBox">
+            <h2 class="result-title" id="resTitle"></h2>
+            <p class="result-desc" id="resDesc"></p>
+        </div>
+    </div>
+
+    <script>
+        // 15道测试题目
+        const questionList = [
+            {
+                id: 1,
+                title: "周末清晨被闹钟吵醒，你的第一反应是？",
+                options: ["果断起床，规划满满一天", "赖床半小时，慢悠悠爬起来", "关掉闹钟，继续昏睡至中午", "烦躁打滚，恨不得把手机扔掉"]
+            },
+            {
+                id: 2,
+                title: "朋友临时约你出门玩耍，你会？",
+                options: ["立刻答应，早早收拾等待", "纠结片刻，最后还是赴约", "找借口推脱，只想宅家独处", "嘴上答应，事后临时放鸽子"]
+            },
+            {
+                id: 3,
+                title: "肚子饿了，但懒得做饭/下楼，你怎么做？",
+                options: ["立刻动手做饭，好好犒劳自己", "点开外卖软件，慢慢挑选餐品", "硬扛着，饿到不行再随便啃两口", "躺平摆烂，刷视频忘记饥饿"]
+            },
+            {
+                id: 4,
+                title: "工作/作业堆了一大堆，你的状态是？",
+                options: ["优先完成，做事雷厉风行", "磨磨蹭蹭，边做边摸鱼", "先玩再说，不到截止日不动手", "直接摆烂，随缘交差"]
+            },
+            {
+                id: 5,
+                title: "走在路上突然被陌生人搭话，你会？",
+                options: ["热情回应，主动开启聊天", "礼貌简单回复，保持距离", "紧张局促，只想快速走开", "假装没听见，低头快步溜走"]
+            },
+            {
+                id: 6,
+                title: "刷短视频停不下来，发现已经深夜，你？",
+                options: ["马上关掉，准时睡觉作息规律", "再看一小会儿，就一小会儿", "彻底放飞，熬到凌晨才肯睡", "内心愧疚，但手就是划停不下来"]
+            },
+            {
+                id: 7,
+                title: "买到口味踩雷的食物，你会？",
+                options: ["硬着头皮吃完，不浪费食物", "勉强吃几口，剩下丢掉", "尝一口直接放弃，果断扔掉", "拍照吐槽，发给朋友一起避雷"]
+            },
+            {
+                id: 8,
+                title: "别人当众夸奖你，你的反应是？",
+                options: ["大方接受，顺势自夸两句", "害羞摆手，连忙说“没有啦”", "浑身不自在，想赶紧转移话题", "表面淡定，内心偷偷乐开花"]
+            },
+            {
+                id: 9,
+                title: "房间乱糟糟一片，你打算什么时候收拾？",
+                options: ["当即整理，保持环境整洁", "有空就慢慢收拾，分批搞定", "眼不见为净，乱就乱吧", "越乱越心安，收拾不存在的"]
+            },
+            {
+                id: 10,
+                title: "计划好的事情突然被打乱，你？",
+                options: ["快速调整方案，从容应对", "有点郁闷，但慢慢接受现实", "心态炸裂，整个人变得烦躁", "顺势躺平，干脆啥也不干了"]
+            },
+            {
+                id: 11,
+                title: "群里大家都在热烈聊天，你会？",
+                options: ["积极接梗，全程活跃气氛", "偶尔冒泡，看大家闲聊", "潜水围观，从不发言互动", "屏蔽群消息，眼不见心不烦"]
+            },
+            {
+                id: 12,
+                title: "出门忘带钥匙/手机，折返回家时心情？",
+                options: ["淡定补救，下次多加注意", "暗自懊恼，吐槽自己粗心", "心态爆炸，觉得诸事不顺", "摆烂自嘲：我本来就记性差"]
+            },
+            {
+                id: 13,
+                title: "看到别人努力内卷，你内心想法是？",
+                options: ["受到鼓舞，跟着一起加油", "看看就好，过自己的节奏", "无感，卷不动也不想卷", "疯狂调侃，主打一个佛系摆烂"]
+            },
+            {
+                id: 14,
+                title: "下雨天没法出门，你选择如何打发时间？",
+                options: ["看书学习，利用时间提升自己", "追剧听歌，悠闲享受宅家时光", "蒙头大睡，浑浑噩噩过一天", "胡思乱想，情绪变得闷闷的"]
+            },
+            {
+                id: 15,
+                title: "抽到运气很差的盲盒/踩雷福利，你会？",
+                options: ["坦然接受，就当体验一把", "有点小失落，但很快释怀", "郁闷好久，越想越不开心", "疯狂吐槽，发誓再也不参与"]
+            }
+        ];
+
+        // 结果库（按A/B/C/D票数最多判定人设，搞笑风格）
+        const resultMap = [
+            {
+                type: "自律卷王型",
+                desc: "全场最努力的卷王本人！作息规律、做事靠谱，别人摆烂你在奋斗，妥妥人群里的正能量担当，唯一缺点：偶尔活得有点累~"
+            },
+            {
+                type: "快乐随缘派",
+                desc: "人间清醒乐天派！做事不慌不忙，懂得享受生活，人缘超好，遇事心态平稳，主打一个万事随缘，快乐第一。"
+            },
+            {
+                type: "宅家摆烂选手",
+                desc: "资深宅家爱好者，能不动就不动，能拖延就拖延。社交全靠躲，干活全靠拖，摆烂是日常，快乐是真谛！"
+            },
+            {
+                type: "情绪搞笑怪",
+                desc: "情绪丰富的搞笑达人！内心戏超多，爱吐槽、爱自嘲，脑洞清奇，身边有你永远不会冷场，行走的快乐源泉。"
+            }
+        ];
+
+        const qList = document.getElementById('questionList');
+        const submitBtn = document.getElementById('submit');
+        const resultBox = document.getElementById('resultBox');
+        const resTitle = document.getElementById('resTitle');
+        const resDesc = document.getElementById('resDesc');
+
+        // 渲染题目
+        function renderQuestion() {
+            questionList.forEach((item, index) => {
+                let html = `<div class="q-item">
+                    <p class="q-title">${index + 1}. ${item.title}</p>`;
+                item.options.forEach((opt, optIdx) => {
+                    html += `<label class="opt" data-qid="${item.id}" data-val="${optIdx}">${String.fromCharCode(65 + optIdx)}. ${opt}</label>`;
+                });
+                html += `</div>`;
+                qList.innerHTML += html;
+            });
+
+            // 选项点击选中
+            document.querySelectorAll('.opt').forEach(opt => {
+                opt.addEventListener('click', function () {
+                    const qid = this.dataset.qid;
+                    // 清除同题其他选中
+                    document.querySelectorAll(`.opt[data-qid="${qid}"]`).forEach(o => o.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        }
+
+        // 计算结果
+        function calcResult() {
+            let score = [0, 0, 0, 0]; // A B C D 计数
+            const allOpt = document.querySelectorAll('.opt.active');
+            if(allOpt.length < 15) {
+                alert("还有题目未完成哦，请全部作答！");
+                return;
+            }
+            allOpt.forEach(item => {
+                const val = parseInt(item.dataset.val);
+                score[val]++;
+            });
+            // 找出票数最多的下标
+            let maxIdx = 0;
+            let maxNum = score[0];
+            for(let i = 1; i < 4; i++){
+                if(score[i] > maxNum){
+                    maxNum = score[i];
+                    maxIdx = i;
+                }
+            }
+            // 展示结果
+            const res = resultMap[maxIdx];
+            resTitle.innerText = `你的SBTI人设：${res.type}`;
+            resDesc.innerText = res.desc;
+            resultBox.style.display = 'block';
+        }
+
+        // 初始化
+        renderQuestion();
+        submitBtn.addEventListener('click', calcResult);
+    </script>
+</body>
+</html>
